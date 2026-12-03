@@ -89,6 +89,7 @@ function crumble(
 
     assert_not_missing(data, trt, covar, mediators, moc === nothing ? String[] : moc,
                        obs === nothing ? String[] : [obs])
+    isnothing(id) || hasproperty(data, Symbol(id)) || throw(ArgumentError("Column $id is absent from the data"))
     assert_binary_0_1(data, Symbol(outcome))
     assert_binary_0_1(data, obs === nothing ? nothing : Symbol(obs))
     assert_effect_type(moc, effect)

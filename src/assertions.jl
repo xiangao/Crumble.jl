@@ -2,7 +2,8 @@ function assert_not_missing(data::DataFrame, A, W, M, Z, C)
     cols = Symbol.([A..., W..., M..., Z..., C...])
     cols = [c for c in cols if c !== nothing]
     for col in cols
-        if hasproperty(data, col) && any(ismissing.(data[:, col]))
+        hasproperty(data, col) || throw(ArgumentError("Column $col is absent from the data"))
+        if any(ismissing, data[!, col])
             throw(ArgumentError("Missing data found in treatment/covariate/mediator/observed nodes"))
         end
     end
@@ -10,9 +11,10 @@ function assert_not_missing(data::DataFrame, A, W, M, Z, C)
 end
 
 function assert_binary_0_1(data::DataFrame, x::Union{Symbol, Nothing})
-    if x === nothing || !hasproperty(data, x)
+    if x === nothing
         return true
     end
+    hasproperty(data, x) || throw(ArgumentError("Column $x is absent from the data"))
     var = data[:, x]
     unique_vals = unique(skipmissing(var))
     if length(unique_vals) == 2 && !all(v -> v in (0, 1), unique_vals)

@@ -167,3 +167,12 @@ using Flux
         end
     end
 end
+
+using Crumble, DataFrames, Random
+@testset "Unknown adjustment variable" begin
+    rng=MersenneTwister(172)
+    n=1500
+    w=rand(rng,0:1,n); a=Int.(rand(rng,n) .< 0.15 .+ 0.7w)
+    d=DataFrame(A=a,W=w,M=rand(rng,0:1,n),Y=Float64.(w).+randn(rng,n)*0.05)
+    @test_throws ArgumentError crumble(d, ["A"]; outcome="Y", mediators=["M"], covar=["W_typo"], effect="N")
+end
