@@ -1,17 +1,12 @@
 # Crumble.jl
 
-`Crumble.jl` estimates natural, organic, randomized interventional and
-recanting-twin mediation effects. It is a Julia port of the R package
-[`crumble`](https://cran.r-project.org/package=crumble) (Williams): every effect is a
-contrast of functionals, each estimated by a cross-fitted one-step estimator that
-combines sequential outcome regressions with sequentially fitted Riesz
-representers.
+I translated Williams’s R package [`crumble`](https://cran.r-project.org/package=crumble) to Julia. In `Crumble.jl` we can estimate natural, organic, randomized interventional and recanting-twin effects. In each case we estimate two functionals and subtract. For each functional we fit the outcome regressions and the Riesz representers in sequence and use a one-step estimator with cross-fitting.
 
 ## Status
 
-Rebuilt on 2026-09-28. Versions before that date did not implement the estimator —
-the Riesz representers were random numbers and the outcome regressions ignored the
-treatment shifts — and **no number they produced should be used.**
+I rebuilt this package on 2026-09-28. Please discard all estimates from earlier versions.
+What did we get for the Riesz representers? Just random numbers. The outcome regressions
+also ignored the shifts in treatment.
 
 The current version is checked against the exact truth of an all-binary DGP with a
 treatment-affected mediator-outcome confounder (the `medoutcon` vignette's), where
@@ -68,16 +63,7 @@ the exact empirical representer for discrete data) and a representer bound
 
 ## Weak overlap
 
-The Riesz loss penalises a representer only at observed covariate patterns but
-rewards it at shifted ones. When a training fold contains no observation in a
-pattern the shift needs, the loss has no minimiser there and the neural network
-drifts to arbitrarily large values. In the validation DGP at n = 1000 the true
-fourth-stage representer of the interventional direct effect peaks at 45, in a cell
-with about two expected observations per training fold; unbounded fits reached
-several thousand, and with R's network settings 107 of 200 replications missed the
-truth by more than 0.3. Check the fitted
-representers (`result.alpha_r`, `result.alpha_n`) and bound them with `alpha_cap`
-when overlap is weak.
+Say we shift treatment and need the representer at a covariate pattern we never observed in the training fold. We get rewarded for increasing its value there. Where do we pay a penalty? Only at the observed patterns. So the loss has no minimizer and we can get arbitrarily large fitted values. In the validation example with n = 1000 we expect about two observations per training fold in the cell where the true fourth-stage representer for the interventional direct effect reaches 45. Without a bound we got several thousand. Using the network settings in R we missed the truth by more than 0.3 in 107 of 200 replications. I would check `result.alpha_r` and `result.alpha_n` and use `alpha_cap` to bound them if we have little overlap.
 
 ## Usage
 

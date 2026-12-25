@@ -2,7 +2,7 @@
 
 ## Description
 
-Flexible and general causal mediation analysis using Riesz representers and deep learning.
+To see how much of the effect goes through a mediator we fit the Riesz representers by deep learning.
 
 ## Usage
 

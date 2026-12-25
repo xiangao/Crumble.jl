@@ -2,7 +2,7 @@
 
 ## Description
 
-A function factory that creates neural network architectures for Riesz representer estimation.
+Here we specify the network we’ll use to fit the Riesz representer.
 
 ## Usage
 
@@ -20,7 +20,7 @@ sequential_module(; layers::Int=1, hidden::Int=20, dropout::Float64=0.1)
 
 ## Value
 
-Returns a function that takes input dimension and returns a Flux Chain.
+We get back a function. Give it the number of inputs and we get a Flux Chain.
 
 ## Examples
 

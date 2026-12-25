@@ -2,8 +2,8 @@
 
 ## Overview
 
-Crumble.jl implements causal mediation estimators based on Riesz representers.
-The estimands follow Liu, Williams, Rudolph, and Diaz (2024).
+Say we want to estimate one of the mediation effects in Liu, Williams, Rudolph, and Diaz
+(2024). In Crumble.jl we use a Riesz representer for this purpose.
 
 ## Tutorials
 

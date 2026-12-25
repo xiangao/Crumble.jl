@@ -70,7 +70,7 @@
     "href": "reference/crumble.html",
     "title": "Crumble",
     "section": "",
-    "text": "Flexible and general causal mediation analysis using Riesz representers and deep learning.\n\n\n\ncrumble(\n    data::DataFrame;\n    trt::Vector{String},\n    outcome::String,\n    mediators::Vector{String},\n    moc::Union{Vector{String}, Nothing}=nothing,\n    covar::Vector{String},\n    obs::Union{String, Nothing}=nothing,\n    id::Union{String, Nothing}=nothing,\n    d0::Union{Function, Nothing}=nothing,\n    d1::Union{Function, Nothing}=nothing,\n    effect::String=\"RT\",\n    weights::Vector{Float64}=ones(nrow(data)),\n    learners::Vector{String}=[\"glm\"],\n    nn_module=sequential_module(),\n    control::CrumbleControl=crumble_control()\n)\n\n\n\n\n\n\n\n\n\n\n\nArgument\nType\nDescription\n\n\n\n\ndata\nDataFrame\nData in wide format\n\n\ntrt\nVector{String}\nTreatment variable names\n\n\noutcome\nString\nOutcome variable name\n\n\nmediators\nVector{String}\nMediator variable names\n\n\nmoc\nUnion{Vector{String}, Nothing}\nMediator-outcome confounder names (required for RT, RI)\n\n\ncovar\nVector{String}\nBaseline covariate names\n\n\nobs\nUnion{String, Nothing}\nOutcome observation indicator (0/1)\n\n\nid\nUnion{String, Nothing}\nCluster ID\n\n\nd0\nUnion{Function, Nothing}\nShift function for control\n\n\nd1\nUnion{Function, Nothing}\nShift function for treatment\n\n\neffect\nString\nEffect type: “N”, “O”, “RI”, or “RT”\n\n\nweights\nVector{Float64}\nSurvey weights\n\n\nlearners\nVector{String}\nMLJ learner algorithms\n\n\nnn_module\nFunction\nNeural network architecture\n\n\ncontrol\nCrumbleControl\nControl parameters\n\n\n\n\n\n\nReturns a CrumbleResult with:\n\nestimates — Dictionary of estimates with SE, CI, p-values\noutcome_reg — Outcome regression predictions\nalpha_n — Natural density ratio estimates\nalpha_r — Randomized density ratio estimates\nfits — Fitted values\neffect — Effect type\n\n\n\n\nusing Crumble\nusing DataFrames\n\ndata = DataFrame(\n    A = rand([0, 1], 100),\n    Y = rand(100),\n    M = rand([0, 1], 100),\n    W1 = randn(100),\n)\n\nresult = crumble(\n    data = data,\n    trt = [\"A\"],\n    outcome = \"Y\",\n    mediators = [\"M\"],\n    covar = [\"W1\"],\n    effect = \"N\"\n)\n\nprint(result)",
+    "text": "To see how much of the effect goes through a mediator we fit the Riesz representers by deep learning.\n\n\n\ncrumble(\n    data::DataFrame;\n    trt::Vector{String},\n    outcome::String,\n    mediators::Vector{String},\n    moc::Union{Vector{String}, Nothing}=nothing,\n    covar::Vector{String},\n    obs::Union{String, Nothing}=nothing,\n    id::Union{String, Nothing}=nothing,\n    d0::Union{Function, Nothing}=nothing,\n    d1::Union{Function, Nothing}=nothing,\n    effect::String=\"RT\",\n    weights::Vector{Float64}=ones(nrow(data)),\n    learners::Vector{String}=[\"glm\"],\n    nn_module=sequential_module(),\n    control::CrumbleControl=crumble_control()\n)\n\n\n\n\n\n\n\n\n\n\n\nArgument\nType\nDescription\n\n\n\n\ndata\nDataFrame\nData in wide format\n\n\ntrt\nVector{String}\nTreatment variable names\n\n\noutcome\nString\nOutcome variable name\n\n\nmediators\nVector{String}\nMediator variable names\n\n\nmoc\nUnion{Vector{String}, Nothing}\nMediator-outcome confounder names (required for RT, RI)\n\n\ncovar\nVector{String}\nBaseline covariate names\n\n\nobs\nUnion{String, Nothing}\nOutcome observation indicator (0/1)\n\n\nid\nUnion{String, Nothing}\nCluster ID\n\n\nd0\nUnion{Function, Nothing}\nShift function for control\n\n\nd1\nUnion{Function, Nothing}\nShift function for treatment\n\n\neffect\nString\nEffect type: “N”, “O”, “RI”, or “RT”\n\n\nweights\nVector{Float64}\nSurvey weights\n\n\nlearners\nVector{String}\nMLJ learner algorithms\n\n\nnn_module\nFunction\nNeural network architecture\n\n\ncontrol\nCrumbleControl\nControl parameters\n\n\n\n\n\n\nReturns a CrumbleResult with:\n\nestimates — Dictionary of estimates with SE, CI, p-values\noutcome_reg — Outcome regression predictions\nalpha_n — Natural density ratio estimates\nalpha_r — Randomized density ratio estimates\nfits — Fitted values\neffect — Effect type\n\n\n\n\nusing Crumble\nusing DataFrames\n\ndata = DataFrame(\n    A = rand([0, 1], 100),\n    Y = rand(100),\n    M = rand([0, 1], 100),\n    W1 = randn(100),\n)\n\nresult = crumble(\n    data = data,\n    trt = [\"A\"],\n    outcome = \"Y\",\n    mediators = [\"M\"],\n    covar = [\"W1\"],\n    effect = \"N\"\n)\n\nprint(result)",
     "crumbs": [
       "reference",
       "Crumble"
@@ -81,7 +81,7 @@
     "href": "reference/crumble.html#description",
     "title": "Crumble",
     "section": "",
-    "text": "Flexible and general causal mediation analysis using Riesz representers and deep learning.",
+    "text": "To see how much of the effect goes through a mediator we fit the Riesz representers by deep learning.",
     "crumbs": [
       "reference",
       "Crumble"
@@ -366,7 +366,7 @@
     "href": "index.html",
     "title": "Crumble.jl Documentation",
     "section": "",
-    "text": "Crumble.jl is a Julia package for flexible and general causal mediation analysis using Riesz representers and deep learning. It implements a unified estimation strategy from Liu, Williams, Rudolph, and Diaz (2024).\n\n\n\n\nGetting Started — Basic tutorial\nMain Vignette — Comprehensive documentation\n\n\n\n\n\ncrumble() — Main estimation function\ncrumble_control() — Control parameters\nsequential_module() — Neural network architecture\n\n\n\n\n\n\n\nType\nCode\nDescription\n\n\n\n\nNatural\n“N”\nNatural direct/indirect effects\n\n\nOrganic\n“O”\nOrganic effects\n\n\nRandomized Interventional\n“RI”\nRandomized interventional effects\n\n\nRecanting Twins\n“RT”\nFull decomposition (6 paths)\n\n\n\n\n\n\nusing Pkg\nPkg.add(\"Crumble\")\nOr for development:\nPkg.develop(path=\"/path/to/Crumble.jl\")",
+    "text": "Say we want to estimate one of the mediation effects in Liu, Williams, Rudolph, and Diaz (2024). In Crumble.jl we use a Riesz representer for this purpose.\n\n\n\n\nGetting Started — Basic tutorial\nMain Vignette — Comprehensive documentation\n\n\n\n\n\ncrumble() — Main estimation function\ncrumble_control() — Control parameters\nsequential_module() — Neural network architecture\n\n\n\n\n\n\n\nType\nCode\nDescription\n\n\n\n\nNatural\n“N”\nNatural direct/indirect effects\n\n\nOrganic\n“O”\nOrganic effects\n\n\nRandomized Interventional\n“RI”\nRandomized interventional effects\n\n\nRecanting Twins\n“RT”\nFull decomposition (6 paths)\n\n\n\n\n\n\nusing Pkg\nPkg.add(\"Crumble\")\nOr for development:\nPkg.develop(path=\"/path/to/Crumble.jl\")",
     "crumbs": [
       "Crumble.jl Documentation"
     ]
@@ -376,7 +376,7 @@
     "href": "index.html#overview",
     "title": "Crumble.jl Documentation",
     "section": "",
-    "text": "Crumble.jl is a Julia package for flexible and general causal mediation analysis using Riesz representers and deep learning. It implements a unified estimation strategy from Liu, Williams, Rudolph, and Diaz (2024).",
+    "text": "Say we want to estimate one of the mediation effects in Liu, Williams, Rudolph, and Diaz (2024). In Crumble.jl we use a Riesz representer for this purpose.",
     "crumbs": [
       "Crumble.jl Documentation"
     ]
@@ -426,7 +426,7 @@
     "href": "reference/sequential_module.html",
     "title": "SequentialModule",
     "section": "",
-    "text": "A function factory that creates neural network architectures for Riesz representer estimation.\n\n\n\nsequential_module(; layers::Int=1, hidden::Int=20, dropout::Float64=0.1)\n\n\n\n\n\n\nArgument\nDefault\nDescription\n\n\n\n\nlayers\n1\nNumber of hidden layers\n\n\nhidden\n20\nNumber of hidden units\n\n\ndropout\n0.1\nDropout rate\n\n\n\n\n\n\nReturns a function that takes input dimension and returns a Flux Chain.\n\n\n\n# Default architecture\nnn = sequential_module()\n\n# Custom architecture\nnn = sequential_module(layers = 2, hidden = 64, dropout = 0.2)\n\n# Use with crumble\nresult = crumble(\n    data = data,\n    trt = [\"A\"],\n    outcome = \"Y\",\n    mediators = [\"M\"],\n    covar = [\"W1\"],\n    nn_module = nn,\n    control = crumble_control(epochs = 50)\n)\n\n\n\nThe default architecture: - Input layer: d_in → hidden with ELU activation - Hidden layers: hidden → hidden with ELU (if layers &gt; 0) - Output layer: hidden → 1 with Dropout and Softplus",
+    "text": "Here we specify the network we’ll use to fit the Riesz representer.\n\n\n\nsequential_module(; layers::Int=1, hidden::Int=20, dropout::Float64=0.1)\n\n\n\n\n\n\nArgument\nDefault\nDescription\n\n\n\n\nlayers\n1\nNumber of hidden layers\n\n\nhidden\n20\nNumber of hidden units\n\n\ndropout\n0.1\nDropout rate\n\n\n\n\n\n\nWe get back a function. Give it the number of inputs and we get a Flux Chain.\n\n\n\n# Default architecture\nnn = sequential_module()\n\n# Custom architecture\nnn = sequential_module(layers = 2, hidden = 64, dropout = 0.2)\n\n# Use with crumble\nresult = crumble(\n    data = data,\n    trt = [\"A\"],\n    outcome = \"Y\",\n    mediators = [\"M\"],\n    covar = [\"W1\"],\n    nn_module = nn,\n    control = crumble_control(epochs = 50)\n)\n\n\n\nThe default architecture: - Input layer: d_in → hidden with ELU activation - Hidden layers: hidden → hidden with ELU (if layers &gt; 0) - Output layer: hidden → 1 with Dropout and Softplus",
     "crumbs": [
       "reference",
       "SequentialModule"
@@ -437,7 +437,7 @@
     "href": "reference/sequential_module.html#description",
     "title": "SequentialModule",
     "section": "",
-    "text": "A function factory that creates neural network architectures for Riesz representer estimation.",
+    "text": "Here we specify the network we’ll use to fit the Riesz representer.",
     "crumbs": [
       "reference",
       "SequentialModule"
@@ -470,7 +470,7 @@
     "href": "reference/sequential_module.html#value",
     "title": "SequentialModule",
     "section": "",
-    "text": "Returns a function that takes input dimension and returns a Flux Chain.",
+    "text": "We get back a function. Give it the number of inputs and we get a Flux Chain.",
     "crumbs": [
       "reference",
       "SequentialModule"
